@@ -1571,7 +1571,11 @@ loginButton.addEventListener('click',async()=>{
   loginButton.disabled=true;guestButton.disabled=true;
   loginStatus.textContent='正在連線 Google…';
   try{
-    await signInWithPopup(auth,new GoogleAuthProvider());
+    const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+await signInWithPopup(auth, provider);
     document.body.classList.add('app-ready');
     loginGate.hidden=true;
   }catch(error){
